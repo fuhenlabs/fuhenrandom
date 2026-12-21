@@ -1,0 +1,19 @@
+# Bare-metal targets: compile-only rows. No harness and no runner live in this
+# tree yet, so every bare-metal target is checked by plain cargo and the honest
+# tier is the compile evidence of a later sweep, never a runtime claim.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo"]
+driver = "cargo"

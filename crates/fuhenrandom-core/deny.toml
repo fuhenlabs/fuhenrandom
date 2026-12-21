@@ -1,0 +1,37 @@
+# fuhenrandom-core/deny.toml
+# cargo-deny licence policy derived from the reference allow-list of the
+# licence policy, pruned to this crate's own crate graph. Only permissive
+# licences are admissible; copyleft stays out by construction.
+#
+# The list is PRUNED TO THIS GRAPH: an allowance nobody consumes is reported as
+# `warning[license-not-encountered]`, so the file carries what this graph
+# measures and nothing else. Re-derive it with (cargo-deny 0.20.2):
+#
+#   cargo deny --all-features list            # licences declared by the graph
+#   cargo deny --all-features check licenses  # expect rc=0 and zero warnings
+#
+# Measured on 2026-12-21: 1 licence in the graph, rc=0, 0 warnings.
+#
+# Owner order (2026-12-21): the complete 16-entry §10.3 list was tried first
+# and reverted to this graph-pruned list at the owner's request, to remove the
+# `warning[license-not-encountered]` warnings.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Advisories policy declared explicitly (D5, 2026-12-20): vulnerabilities are
+# always denied; yanked crates, unmaintained crates and unsoundness are
+# reported at the same level across every family.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"

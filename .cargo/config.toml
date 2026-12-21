@@ -1,0 +1,49 @@
+# The target runners and linkers for the plans this workspace declares. The
+# configurations live here once instead of being repeated in the plan env; the
+# bare-metal and spec plans declare no runner because this tree measures no
+# runtime for them.
+
+[target.wasm32-wasip1]
+runner = "wasmtime"
+
+[target.wasm32-wasip2]
+runner = "wasmtime"
+
+[target.x86_64-pc-windows-gnu]
+runner = "wine"
+
+[target.i686-pc-windows-gnu]
+runner = "wine"
+
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+runner = "qemu-x86_64"
+
+[target.i686-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+runner = "qemu-i386"
+
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+runner = "qemu-aarch64"
+
+[target.powerpc64le-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes"]
+runner = "qemu-ppc64le"
+
+# riscv64gc and loongarch64 musl do not default to crt-static like the other
+# musl targets; force static linking so the self-contained sysroot supplies libc
+# and libunwind and rustc does not ask for a system -lgcc_s that is not shipped.
+[target.riscv64gc-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes", "-C", "target-feature=+crt-static"]
+runner = "qemu-riscv64"
+
+[target.loongarch64-unknown-linux-musl]
+linker = "rust-lld"
+rustflags = ["-C", "link-self-contained=yes", "-C", "target-feature=+crt-static"]
+runner = "qemu-loongarch64"

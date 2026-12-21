@@ -1,0 +1,21 @@
+# Linux cross and Android: cross runs inside its container with the images the
+# owner pulled on this host and pinned in Cross.toml.
+
+[plan]
+network = true
+program = "cross"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+wrapper = ["taskset", "-c", "0-5", "nice", "-n", "10"]
+driver = "cross"
+fidelity = "user-emulation"
+runtime = "qemu-user (cross image)"
+requires = ["tool:cross", "tool:podman", "tool:taskset", "tool:nice"]

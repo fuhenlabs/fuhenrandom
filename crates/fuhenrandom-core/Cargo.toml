@@ -1,0 +1,56 @@
+# fuhenrandom/crates/fuhenrandom-core/Cargo.toml
+[package]
+name = "fuhenrandom-core"
+version = "0.1.2"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+description = "Core contract of the universal entropy boundary: fallible Rng and CryptoRng, minimal Error, and opt-in deterministic seeded PRNGs."
+keywords = ["random", "rng", "entropy", "no_std", "universal"]
+categories = ["no-std", "embedded", "cryptography"]
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenrandom"
+documentation = "https://docs.rs/fuhenrandom-core"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+# Features matrix: the `default` is the contract and nothing else — `no_std`,
+# no `alloc`, no dependency — and every further capability is opt-in,
+# requested by name in the consumer's manifest.
+[features]
+default = []
+# Deterministic, NON-cryptographic PRNGs (SeedableRng/SplitMix64/XorShift64)
+# — tests, seeding streams, non-crypto GUIDs. Opt-in; the Rng trait + Error
+# never require it.
+seeded = []
+
+[dev-dependencies]
+# Property tests: seeded PRNG stream equivalence (inherent next_u64 vs
+# Rng::try_fill) and determinism.
+proptest = { version = "1.12.0", default-features = false, features = ["alloc", "no_std"] }
+
+[package.metadata.docs.rs]
+# The list below is derived from the catalogue in `src/features_catalog/`: the
+# capabilities a consumer can ask for. This crate has no implementation
+# selector, no environment feature and no test/verification feature, so none
+# appears here.
+features = ["seeded"]
+
+[[example]]
+name = "seeded"
+path = "examples/seeded.rs"
+required-features = ["seeded"]

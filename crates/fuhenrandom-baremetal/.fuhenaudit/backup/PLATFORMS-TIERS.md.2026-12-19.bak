@@ -1,0 +1,25 @@
+# PLATFORMS-TIERS — fuhenrandom-baremetal
+
+Registro de los targets que el crate declara, con lo verificado en cada uno:
+**T1+** los tests del crate se ejecutan en el target y su código de salida es la
+prueba; **T1** runtime verificado (real o emulado) sin tests del crate; **T2**
+compilación verificada (`cargo check/build --target`); **T3** declarado y sin
+verificar.
+Última re-medición: **2026-10-18** (se re-ejecutó la columna «Verificación» de
+cada fila que declara comando; los recuentos son de esa corrida y dicen de qué
+suite salen).
+
+Backend bare-metal **único** para todas las arquitecturas con instrucción de
+entropía: `RDRAND` (x86_64) y `RNDR` (aarch64), elegidas por `cfg(target_arch)`,
+con un `compile_error!` con nombre para las que no tienen ninguna. No hay un
+crate por arquitectura: la forma es la misma que la de `fuhenfatal-abort`.
+
+| Target | Tier | Verificación (comando) | Fecha | Notas |
+|---|---|---|---|---|
+| `x86_64-unknown-linux-gnu` (host) | T1+ | `cargo test -p fuhenrandom-baremetal` | 2026-10-18 | **174** tests en verde: **5** del `lib`, **169** de la suite de calidad y 0 doctests, rc=0. De los cinco, `backend_agrees_with_the_cpu_report` (solo x86_64) es el que **prueba** que la instrucción corrió: compara el resultado con `CPUID`, y este host declara `rdrand`/`rdseed`, así que la corrida ejercitó `RDRAND` de verdad. En una CPU sin ella la misma suite pasa igual —`fills_or_declares_the_source_unavailable` acepta `Unsupported`/`Failed` por contrato fallible— y la fila sigue valiendo T1+: los tests corren. |
+| `x86_64-unknown-none` | T2 | `cargo build -p fuhenrandom-baremetal --target x86_64-unknown-none` | 2026-10-18 | build-only: ensambla `RDRAND` y el chequeo `CPUID`; sin runtime (un ELF plano exige protocolo de arranque propio). rc=0. |
+| `aarch64-unknown-none` | T2 | `cargo build -p fuhenrandom-baremetal --target aarch64-unknown-none` | 2026-10-18 | build-only **sin** `FEAT_RNG`: la rama compilada devuelve `Error::Unsupported` sin ejecutar nada. rc=0. |
+| `aarch64-unknown-none` + `-C target-feature=+rand` | T2 | `RUSTFLAGS='-C target-feature=+rand' cargo build -p fuhenrandom-baremetal --target aarch64-unknown-none` | 2026-10-18 | build-only: ensambla `mrs RNDR`/`NZCV`. rc=0. El runtime (T1) necesita hardware o QEMU con `FEAT_RNG`. |
+| `thumbv7em-none-eabihf` | T3 | `cargo check -p fuhenrandom-baremetal --target thumbv7em-none-eabihf` → **falla a propósito** | 2026-10-18 | rc=101 con el `compile_error!` nombrado, re-leído del log de la corrida: «`fuhenrandom-baremetal` knows the entropy instruction of x86_64 (RDRAND) and aarch64 (RNDR); this target is neither, so there is no instruction to execute…». Cortex-M no tiene instrucción de entropía: el integrador implementa `Rng` sobre su TRNG. |
+| `riscv64gc-unknown-none-elf` | T3 | `cargo check -p fuhenrandom-baremetal --target riscv64gc-unknown-none-elf` → **falla a propósito** | 2026-10-18 | idem: rc=101 con el mismo mensaje nombrado. |
+| `wasm32-*` | T3 | — | 2026-09-19 | Sin comando declarado, así que **no se re-midió**: sin instrucción de entropía en la ISA; en wasm la fuente es `crypto.getRandomValues` (backend `fuhenrandom-getrandom`). |

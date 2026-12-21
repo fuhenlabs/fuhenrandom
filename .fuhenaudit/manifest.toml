@@ -1,0 +1,38 @@
+[[payload]]
+name = "specs"
+source = "/home/coder/.fuhenaudit/custom/specs"
+dest = ".fuhenaudit/specs"
+languages = [
+    "rust",
+]
+exclude = [
+]
+files = [
+    "LICENSES/LICENSE-seL4-microkit.txt",
+    "LICENSES/LICENSE-seL4-rust-sel4.txt",
+    "PROVENANCE.md",
+    "README.md",
+    "aarch64-sel4-microkit-minimal.json",
+    "aarch64-sel4.json",
+    "armv7a-sel4.json",
+    "riscv32imac-sel4.json",
+    "riscv32imafc-sel4.json",
+    "riscv64gc-sel4-microkit-minimal.json",
+    "riscv64gc-sel4.json",
+    "riscv64imac-sel4.json",
+    "x86_64-sel4-microkit-minimal.json",
+    "x86_64-sel4.json",
+]
+
+[[payload]]
+name = "templates"
+source = "/home/coder/.fuhenaudit/custom/templates"
+dest = ".fuhenaudit/templates"
+languages = [
+]
+exclude = [
+]
+files = [
+    "README.md",
+    "WORKSPACE-README.md",
+]

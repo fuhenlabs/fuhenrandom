@@ -1,0 +1,36 @@
+# fuhenrandom workspace — universal entropy boundary, fuhenlabs family.
+# A standalone root so the crates keep workspace inheritance (the edition
+# below is this root's own value; every crate declares its own `version` and
+# `license`). This family has
+# no outgoing cross-project path dependency.
+[workspace]
+resolver = "2"
+members = [
+    # The boundary itself: fallible Rng trait + CryptoRng marker + minimal
+    # Error; deterministic seeded PRNGs opt-in behind the `seeded` feature.
+    "crates/fuhenrandom-core",
+    # OS/WASI/wasm backend over the `getrandom` crate.
+    "crates/fuhenrandom-getrandom",
+    # Bare-metal backend: the entropy instruction of the target architecture
+    # (RDRAND on x86_64, RNDR on aarch64), with a named compile_error! where
+    # the ISA has none.
+    "crates/fuhenrandom-baremetal",
+    # Facade: the public entry point. The core contract is always available;
+    # the deterministic PRNGs are opt-in and each provider is an additive
+    # module behind a feature named after it.
+    "crates/fuhenrandom",
+]
+
+[workspace.package]
+edition = "2024"
+# No `version` here on purpose: every crate declares its own — a version step
+# follows the API of the crate that takes it, not the workspace. A default here
+# would be a field no member reads.
+
+# Release profile of this root (the same one the other roots use):
+# fail loudly on arithmetic overflow instead of wrapping silently in
+# production. Debug assertions are compiled out here, so no behaviour may live
+# inside a `debug_assert!` call.
+[profile.release]
+overflow-checks = true
+debug-assertions = false

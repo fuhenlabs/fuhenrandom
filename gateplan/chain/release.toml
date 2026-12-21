@@ -1,0 +1,255 @@
+# The measurement chain of fuhenrandom: every declared plan, with the compile
+# rows before the runtime rows so a later check cannot demote a tier earned by
+# tests. release is declared disabled in the suite and runs only when the owner
+# selects it explicitly.
+
+[plan]
+name = "release"
+fail_fast = false
+allow_mutating = true
+network = true
+
+[[step]]
+id = "sweep-cargo-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "cargo", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-baremetal-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "baremetal", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-wasm-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "wasm", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-wasi-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "wasi", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-wine-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "wine", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-qemu-user-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "qemu-user", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-cross-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "cross", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice", "tool:cross", "tool:podman"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "sweep-spec-check"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "spec", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "build"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-cargo-host-x86_64"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "cargo", "--targets", "x86_64-unknown-linux-gnu", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-cargo-host-i686"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "cargo", "--targets", "i686-unknown-linux-gnu", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-wasi"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "wasi", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-wine"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "wine", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-qemu-user"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "qemu-user", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "tests-cross"
+command = ["fuhenaudit", "platforms", "sweep", "--recursive", "--plan", "cross", "--tests", "--record", "--log-dir", ".temporary/sweep-logs"]
+kind = "test"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 1800
+mutates = true
+executes = true
+required = true
+requires = ["tool:fuhenaudit", "tool:cargo", "tool:taskset", "tool:nice", "tool:cross", "tool:podman"]
+wrapper = ["env", "CARGO_BUILD_JOBS=2", "RAYON_NUM_THREADS=6", "taskset", "-c", "0-5", "nice", "-n", "10"]
+
+[[step]]
+id = "generate-fn-core"
+command = ["fuhenaudit", "platforms", "generate", "--root", "crates/fuhenrandom-core", "--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = true
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+[[step]]
+id = "generate-fn-getrandom"
+command = ["fuhenaudit", "platforms", "generate", "--root", "crates/fuhenrandom-getrandom"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = true
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+[[step]]
+id = "generate-fn-baremetal"
+command = ["fuhenaudit", "platforms", "generate", "--root", "crates/fuhenrandom-baremetal"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = true
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]
+[[step]]
+id = "generate-fn"
+command = ["fuhenaudit", "platforms", "generate", "--root", "crates/fuhenrandom", "--full"]
+kind = "audit"
+scope = "workspace"
+cwd = "."
+expect = 0
+budget_s = 120
+mutates = true
+executes = false
+required = true
+requires = ["tool:fuhenaudit"]

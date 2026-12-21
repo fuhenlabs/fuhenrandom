@@ -1,0 +1,29 @@
+# PLATFORMS-TIERS — fuhenrandom-getrandom
+
+Registro de los targets que el crate declara, con lo verificado en cada uno:
+**T1+** los tests del crate se ejecutan en el target y su código de salida es la
+prueba; **T1** runtime verificado (real o emulado) sin tests del crate; **T2**
+compilación verificada (`cargo check/build --target`); **T3** declarado y sin
+verificar.
+Última re-medición: **2026-10-18** (se re-ejecutó la columna «Verificación» de
+cada fila, incluidas las dos que antes no declaraban comando; los recuentos son
+de esa corrida y dicen de qué suite salen).
+
+Backend 100% `no_std` sobre `getrandom` 0.4.3 (verificado 2026-09-02 en el
+registro local: features `std`/`sys_rng`/`wasm_js`; `js` de 0.2.x renombrada
+a `wasm_js` en 0.3+; backends OS/WASI nativos sin features; wasm sin
+`wasm_js` = `compile_error!`; bare-metal requiere backend custom =
+`compile_error!`).
+
+| Target | Tier | Verificación (comando) | Fecha | Notas |
+|---|---|---|---|---|
+| `x86_64-unknown-linux-gnu` | T1+ | `cargo test -p fuhenrandom-getrandom` | 2026-10-18 | **176** tests en verde: **4** del `lib`, **3** de `tests/trait_object.rs`, **169** de la suite de calidad y 0 doctests, rc=0. El `lib` es el que ejerce la entropía real del SO (`getrandom(2)`). |
+| `wasm32-wasip1` | T2 | `cargo check -p fuhenrandom-getrandom --target wasm32-wasip1` | 2026-10-18 | build-only, rc=0; `wasi:random` nativo (wasi_p1), sin feature. El runtime no se ejercita aquí: la demo que la fila citaba antes vivía en un directorio de scratch y ya no existe. |
+| `wasm32-wasip2` | T2 | `cargo check -p fuhenrandom-getrandom --target wasm32-wasip2` | 2026-10-18 | build-only, rc=0; `wasi:random/random@0.2.0` (wasi_p2_3), sin feature. Misma nota sobre el runtime que `wasip1`. |
+| `wasm32-unknown-unknown` | T2 | `cargo check -p fuhenrandom-getrandom --target wasm32-unknown-unknown` | 2026-10-18 | build-only, rc=0; el manifiesto enciende `wasm_js` (Web Crypto / Node crypto) por `cfg(all(target_family = "wasm", any(target_os = "unknown", target_os = "none")))`, así que el comando no necesita flags. |
+| `wasm32v1-none` | T2 | `cargo check -p fuhenrandom-getrandom --target wasm32v1-none` | 2026-10-18 | **Sube de T3 a T2**: el target quedó instalado y el crate compila, rc=0, con el mismo `wasm_js` del `cfg` de arriba. Nota de corrección que se conserva: la doc y el comentario del manifiesto decían `wasm32-none`, que **no es un triple de rustc**; el válido es `wasm32v1-none` (está en `rustc --print target-list`). |
+| `aarch64-unknown-linux-gnu` | T2 | `cargo check -p fuhenrandom-getrandom --target aarch64-unknown-linux-gnu` | 2026-10-18 | build-only, rc=0; runtime vía qemu-user pendiente. |
+| `x86_64-pc-windows-msvc` | T2 | `cargo check -p fuhenrandom-getrandom --target x86_64-pc-windows-msvc` | 2026-10-18 | build-only, rc=0. |
+| `aarch64-apple-darwin` | T2 | `cargo check -p fuhenrandom-getrandom --target aarch64-apple-darwin` | 2026-10-18 | build-only, rc=0. |
+| `thumbv7em-none-eabihf` | T3 | `cargo check -p fuhenrandom-getrandom --target thumbv7em-none-eabihf` → **falla a propósito** | 2026-10-18 | NO compila, y es lo declarado: `getrandom` 0.4 sin backend custom aborta con su `compile_error!` («target is not supported. You may need to define a custom backend…», re-leído del log de la corrida). Cortex-M no tiene instrucción de entropía: la fuente la aporta el integrador implementando `fuhenrandom_core::Rng` (ver el backend bare-metal de la familia). La fila no declaraba comando; se le añade el de la corrida para que sea re-ejecutable. |
+| `riscv64gc-unknown-none-elf` | T3 | `cargo check -p fuhenrandom-getrandom --target riscv64gc-unknown-none-elf` → **falla a propósito** | 2026-10-18 | idem: mismo `compile_error!` de `getrandom`, re-leído del log. |

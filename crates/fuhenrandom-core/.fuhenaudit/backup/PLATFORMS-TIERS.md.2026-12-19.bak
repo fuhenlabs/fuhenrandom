@@ -1,0 +1,25 @@
+# PLATFORMS-TIERS — fuhenrandom-core
+
+Registro de los targets que el crate declara, con lo verificado en cada uno:
+**T1+** los tests del crate se ejecutan en el target y su código de salida es la
+prueba; **T1** runtime verificado (real o emulado) sin tests del crate; **T2**
+compilación verificada (`cargo check/build --target`); **T3** declarado y sin
+verificar.
+Última re-medición: **2026-10-18** (se re-ejecutó la columna «Verificación» de
+cada fila; los recuentos son de esa corrida y dicen de qué suite salen).
+
+El core es 100% `no_std` + `no_alloc` (cero fugas de std, cero alloc):
+la lógica es pura (trait + PRNGs deterministas), sin I/O ni sistema.
+
+| Target | Tier | Verificación (comando) | Fecha | Notas |
+|---|---|---|---|---|
+| `x86_64-unknown-linux-gnu` | T1+ | `cargo test -p fuhenrandom-core --features seeded` | 2026-10-18 | **182** tests en verde: **13** del `lib`, **169** de la suite de calidad y 0 doctests, rc=0. Los PRNGs deterministas que ejercita el `lib` están tras `seeded`, de ahí la feature en el comando. |
+| `wasm32-unknown-unknown` | T2 | `cargo check -p fuhenrandom-core --target wasm32-unknown-unknown [--features seeded]` | 2026-10-18 | build-only; rc=0 con y sin `seeded` (2 corridas). Sin runtime en este crate: la lógica es pura y el sistema lo aporta el consumidor — la fila citaba antes una demo de wasm que vivía en un directorio de scratch y ya no existe, así que no se re-ancla a ella. |
+| `wasm32-wasip1` | T2 | `cargo check -p fuhenrandom-core --target wasm32-wasip1 [--features seeded]` | 2026-10-18 | build-only; rc=0 con y sin `seeded` (2 corridas). |
+| `wasm32-wasip2` | T2 | `cargo check -p fuhenrandom-core --target wasm32-wasip2 [--features seeded]` | 2026-10-18 | build-only; rc=0 con y sin `seeded` (2 corridas). |
+| `thumbv7em-none-eabihf` | T2 | `cargo check -p fuhenrandom-core --target thumbv7em-none-eabihf [--features seeded]` | 2026-10-18 | bare-metal ARM Cortex-M; lógica pura, sin runtime propio. rc=0 con y sin `seeded` (2 corridas). |
+| `thumbv6m-none-eabi` | T2 | `cargo check -p fuhenrandom-core --target thumbv6m-none-eabi [--features seeded]` | 2026-10-18 | build-only; sin atomics (no se usan). rc=0 con y sin `seeded` (2 corridas). |
+| `riscv64gc-unknown-none-elf` | T2 | `cargo check -p fuhenrandom-core --target riscv64gc-unknown-none-elf [--features seeded]` | 2026-10-18 | bare-metal RISC-V; rc=0 con y sin `seeded` (2 corridas). |
+| `aarch64-unknown-linux-gnu` | T2 | `cargo check -p fuhenrandom-core --target aarch64-unknown-linux-gnu` | 2026-10-18 | build-only (check sin linker). rc=0. |
+| `x86_64-pc-windows-msvc` | T2 | `cargo check -p fuhenrandom-core --target x86_64-pc-windows-msvc` | 2026-10-18 | build-only. rc=0. |
+| `aarch64-apple-darwin` | T2 | `cargo check -p fuhenrandom-core --target aarch64-apple-darwin` | 2026-10-18 | build-only. rc=0. |

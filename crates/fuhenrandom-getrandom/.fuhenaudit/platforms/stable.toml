@@ -1,0 +1,640 @@
+[catalogue]
+language = "rust"
+digest = "fnv1a64-1fb582810d1e8bf2"
+date = "2026-11-02"
+tiers_schema = 2
+
+[[target]]
+name = "aarch64-apple-darwin"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-darwin"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-apple-ios-sim"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-apple-ios-sim"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target aarch64-linux-android"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-pc-windows-msvc"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-pc-windows-msvc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-freebsd"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-unknown-freebsd"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target aarch64-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target aarch64-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "aarch64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target aarch64-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-linux-androideabi"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target armv7-linux-androideabi"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "armv7-unknown-linux-gnueabihf"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target armv7-unknown-linux-gnueabihf"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target i686-linux-android"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target i686-pc-windows-gnu"
+date = "2026-12-21"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-pc-windows-msvc"
+state = "verified"
+tier = "T2"
+command = "cargo check --target i686-pc-windows-msvc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target i686-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "i686-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target i686-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-linux-gnu"
+state = "verified"
+tier = "T2"
+command = "cargo check --target loongarch64-unknown-linux-gnu"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "loongarch64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target loongarch64-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "powerpc64le-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target powerpc64le-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "powerpc64le-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target powerpc64le-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target riscv64gc-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target riscv64gc-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "riscv64gc-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target riscv64gc-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "s390x-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target s390x-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-unknown-unknown"
+state = "verified"
+tier = "T2"
+command = "cargo check --target wasm32-unknown-unknown"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip1"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target wasm32-wasip1"
+date = "2026-12-21"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32-wasip2"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target wasm32-wasip2"
+date = "2026-12-21"
+runtime = "wasmtime"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "wasm32v1-none"
+state = "verified"
+tier = "T2"
+command = "cargo check --target wasm32v1-none"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-darwin"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-apple-darwin"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-apple-ios"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-apple-ios"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-linux-android"
+state = "verified"
+tier = "T1+"
+command = "taskset -c 0-5 nice -n 10 cross test -p fuhenrandom-getrandom --target x86_64-linux-android"
+date = "2026-12-21"
+runtime = "qemu-user (cross image)"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cross"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target x86_64-pc-windows-gnu"
+date = "2026-12-21"
+runtime = "wine"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-pc-windows-msvc"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-pc-windows-msvc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-freebsd"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-freebsd"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-haiku"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-haiku -Z build-std=core,alloc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-hermit"
+state = "verified"
+tier = "T2"
+command = "cargo check --target x86_64-unknown-hermit -Z build-std=core,alloc"
+date = "2026-12-21"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0"
+driver = "cargo"
+harness = "cargo-test"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-linux-gnu"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target x86_64-unknown-linux-gnu"
+date = "2026-12-21"
+runtime = "native"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7"
+fidelity = "native"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[target]]
+name = "x86_64-unknown-linux-musl"
+state = "verified"
+tier = "T1+"
+command = "cargo test -p fuhenrandom-getrandom --target x86_64-unknown-linux-musl"
+date = "2026-12-21"
+runtime = "qemu-user"
+compiler = "rustc 1.100.1 (20ddd0171 2026-11-25)"
+note = "fuhenrandom-getrandom 0.1.0 · 7 tests"
+driver = "cargo"
+harness = "cargo-test"
+cases = "7/7"
+fidelity = "user-emulation"
+source = "repo"
+rc = 0
+provenance = "observed"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "aarch64-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "aarch64-unknown-hermit"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "riscv64gc-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "riscv64gc-unknown-hermit"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "x86_64-unknown-haiku"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "x86_64-unknown-haiku"
+
+[[requirement]]
+name = "nightly"
+why = "build-std needs a nightly toolchain"
+target = "x86_64-unknown-hermit"
+
+[[requirement]]
+name = "rust-src"
+why = "build-std compiles the core crates from rust-src"
+target = "x86_64-unknown-hermit"

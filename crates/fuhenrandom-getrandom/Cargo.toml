@@ -1,0 +1,56 @@
+# fuhenrandom/crates/fuhenrandom-getrandom/Cargo.toml
+[package]
+name = "fuhenrandom-getrandom"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+description = "System entropy backend for no_std: implements the fuhenrandom Rng contract over getrandom for OS, WASI and WebAssembly targets."
+keywords = ["random", "rng", "entropy", "backend", "getrandom"]
+categories = ["no-std", "embedded", "cryptography"]
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenrandom"
+documentation = "https://docs.rs/fuhenrandom-getrandom"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+# Empty on purpose: the backend has no capability to switch on — the platform
+# entropy source is the whole crate. `std` and `alloc` are environment
+# requirements, not capabilities, and this crate is `no_std`.
+default = []
+
+[dependencies]
+fuhenrandom-core = { path = "../fuhenrandom-core", version = "0.1.2", default-features = false }
+# getrandom 0.4 (0.4.4 resolved in Cargo.lock; rust-version 1.85 in its
+# manifest): the `js` feature of 0.2.x is named `wasm_js` from 0.3 on.
+# default-features=false keeps this backend 100% no_std; the `sys_rng`/`std`
+# features are not needed (this crate exposes its own Rng trait).
+getrandom = { version = "0.4", default-features = false }
+
+# wasm32-unknown-unknown / wasm32v1-none: getrandom 0.4.4 does not compile
+# without `wasm_js` (its own `compile_error!`) — enable it only for those
+# targets; OS/WASI targets need no feature.
+[target.'cfg(all(target_family = "wasm", any(target_os = "unknown", target_os = "none")))'.dependencies.getrandom]
+version = "0.4"
+default-features = false
+features = ["wasm_js"]
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+features = []

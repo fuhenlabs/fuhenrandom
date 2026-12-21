@@ -1,0 +1,20 @@
+# Windows GNU: built with mingw and run under wine through the target runner
+# declared in .cargo/config.toml.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "tool:wine"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "wine"

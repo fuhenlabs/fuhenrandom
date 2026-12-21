@@ -1,0 +1,21 @@
+# The spec plan: seL4, Hermit and Haiku — targets without a precompiled core,
+# built from source on nightly with build-std. The custom seL4 specifications
+# resolve from the workspace's .fuhenaudit/specs directory through the rustc
+# wrapper; its path is relative to the crate cwd the sweep runs in.
+
+[plan]
+program = "cargo"
+env = [
+  "RUSTUP_TOOLCHAIN=nightly",
+  "RUSTFLAGS=-Zunstable-options",
+  "RUSTC=../../.fuhenaudit/platforms/rustc-spec.sh",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 3600
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo"]
+driver = "cargo"

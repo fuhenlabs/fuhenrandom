@@ -1,0 +1,22 @@
+# The default plan: targets driven by a plain cargo check on the installed
+# toolchain. No target here links a binary in the check class, so the MSVC
+# targets stay here: cargo check needs no MSVC linker or SDK.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+  "CC_i686_unknown_linux_gnu=gcc",
+  "CFLAGS_i686_unknown_linux_gnu=-m32",
+  "AR_i686_unknown_linux_gnu=ar",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo"]
+driver = "cargo"

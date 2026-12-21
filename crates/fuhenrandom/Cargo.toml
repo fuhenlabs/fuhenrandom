@@ -1,0 +1,66 @@
+# fuhenrandom/crates/fuhenrandom/Cargo.toml
+[package]
+name = "fuhenrandom"
+version = "0.1.2"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+description = "Public entry point of the universal entropy boundary: the always-present Rng contract, opt-in deterministic PRNGs, and additive system and bare-metal providers."
+keywords = ["random", "rng", "entropy", "no-std", "universal"]
+categories = ["no-std", "embedded", "cryptography"]
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenrandom"
+documentation = "https://docs.rs/fuhenrandom"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "tests/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+# The contract is the minimum useful build and needs no feature. A consumer
+# with its own source uses the re-exported `Rng` trait; no provider is selected
+# on its behalf.
+[features]
+default = []
+# Deterministic, NON-cryptographic PRNGs. A capability, opt-in.
+seeded = ["fuhenrandom-core/seeded"]
+# Providers (additive; one module each). They can coexist and are selected by
+# the module path, never by a neutral route or by target.
+getrandom = ["dep:fuhenrandom-getrandom"]
+baremetal = ["dep:fuhenrandom-baremetal"]
+
+[dependencies]
+fuhenrandom-core = { path = "../fuhenrandom-core", version = "0.1.2", default-features = false }
+fuhenrandom-getrandom = { path = "../fuhenrandom-getrandom", version = "0.1.1", default-features = false, optional = true }
+fuhenrandom-baremetal = { path = "../fuhenrandom-baremetal", version = "0.1.1", default-features = false, optional = true }
+
+[package.metadata.docs.rs]
+# The contract, the deterministic PRNGs opt-in and every additive provider.
+features = ["seeded", "getrandom", "baremetal"]
+
+[[example]]
+name = "seeded"
+path = "examples/seeded.rs"
+required-features = ["seeded"]
+
+[[example]]
+name = "getrandom"
+path = "examples/getrandom.rs"
+required-features = ["getrandom"]
+
+[[example]]
+name = "baremetal"
+path = "examples/baremetal.rs"
+required-features = ["baremetal"]

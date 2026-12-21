@@ -1,0 +1,46 @@
+# fuhenrandom/crates/fuhenrandom-baremetal/Cargo.toml
+[package]
+name = "fuhenrandom-baremetal"
+version = "0.1.1"
+edition.workspace = true
+license = "Apache-2.0"
+rust-version = "1.94"
+description = "Bare-metal entropy backend: implements the fuhenrandom Rng contract over the target CPU's hardware random instruction."
+keywords = ["random", "rng", "entropy", "bare-metal", "no-std"]
+categories = ["no-std", "embedded"]
+readme = "README.md"
+repository = "https://github.com/fuhenlabs/fuhenrandom"
+documentation = "https://docs.rs/fuhenrandom-baremetal"
+# The README links its local banner and badges under .fuhenaudit/readmes/assets;
+# Cargo skips dotted paths by default, so the include list names them explicitly.
+include = [
+  "src/**",
+  "examples/**",
+  "FEATURES-CATALOG.md",
+  "LICENSE",
+  "PLATFORMS-RETIRED.md",
+  "PLATFORMS-TIERS.md",
+  "README.md",
+  "README.*.md",
+  "deny.toml",
+  "faudit-blocklist.toml",
+  "faudit.toml",
+  ".fuhenaudit/readmes/assets/**",
+]
+
+[features]
+# Empty on purpose: the backend has no capability to switch on — the
+# entropy instruction is the whole crate, and *which* instruction runs is the
+# target's business, not a compilation mode a consumer chooses. `std` and
+# `alloc` are environment requirements and bare metal has neither.
+default = []
+
+[dependencies]
+# The contract lives in the core; this crate only implements it. A direct
+# dependency is legitimate for an infrastructure crate, and the API it provides
+# is re-exported below so a consumer never imports the core.
+fuhenrandom-core = { path = "../fuhenrandom-core", version = "0.1.2", default-features = false }
+
+[package.metadata.docs.rs]
+# Capabilities and implementation selectors go here; this crate declares none.
+features = []

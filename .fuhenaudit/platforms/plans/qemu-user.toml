@@ -1,0 +1,21 @@
+# The Linux musl targets: Rust's own musl sysroot with rust-lld and the
+# self-contained link, executed by qemu-user through the runners declared in
+# .cargo/config.toml.
+
+[plan]
+program = "cargo"
+args = []
+env = [
+  "RUSTUP_TOOLCHAIN=stable",
+  "CARGO_BUILD_JOBS=2",
+  "RAYON_NUM_THREADS=6",
+]
+timeout = 1800
+expect = "success"
+on_failure = "continue"
+required = false
+network = true
+requires = ["tool:cargo", "tool:qemu-x86_64", "tool:qemu-i386", "tool:qemu-aarch64", "tool:qemu-ppc64le", "tool:qemu-riscv64", "tool:qemu-loongarch64"]
+driver = "cargo"
+fidelity = "user-emulation"
+runtime = "qemu-user"

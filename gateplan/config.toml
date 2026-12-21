@@ -1,0 +1,15 @@
+# The closure chains of the fuhenrandom workspace, as data.
+
+[suite]
+name = "fuhenrandom"
+fail_fast = true
+
+[[chain]]
+name = "daily"
+file = "chain/daily.toml"
+enabled = true
+
+[[chain]]
+name = "release"
+file = "chain/release.toml"
+enabled = false

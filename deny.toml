@@ -1,0 +1,43 @@
+# fuhenrandom/deny.toml
+# cargo-deny licence policy for this workspace root (licence policy §10.3/§10.5).
+# Only permissive licences are admissible (§10.1); copyleft stays out by
+# construction, so any new copyleft dependency fails the check for the owner
+# to review.
+#
+# The list is PRUNED TO THIS GRAPH: an allowance nobody consumes is reported as
+# `warning[license-not-encountered]`, so the file carries what this graph
+# measures and nothing else. Re-derive it with (cargo-deny 0.20.2):
+#
+#   cargo deny --all-features list            # licences declared by the graph
+#   cargo deny --all-features check licenses  # expect rc=0 and zero warnings
+#
+# Measured on 2026-12-21: 3 licences in the graph, rc=0, 0 warnings.
+# Seen in the graph but NOT admitted: `LGPL-2.1-or-later`, declared by
+# `r-efi 7.2.0` as `MIT OR Apache-2.0 OR LGPL-2.1-or-later`; we consume the
+# MIT/Apache branch. §10.1 forbids admitting copyleft, so it stays out.
+#
+# Owner order (2026-12-21): the complete 16-entry §10.3 list was tried first
+# and reverted to this graph-pruned list at the owner's request, to remove the
+# `warning[license-not-encountered]` warnings.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+# Advisories policy declared explicitly (D5, 2026-12-20): vulnerabilities are
+# always denied; yanked crates, unmaintained crates and unsoundness are
+# reported at the same level across every family.
+[advisories]
+yanked = "deny"
+unmaintained = "all"
+unsound = "all"
